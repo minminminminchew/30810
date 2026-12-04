@@ -18,27 +18,27 @@ async function lightVolume(file, dimensions, channels) {
   return texture;
 }
 export async function loadRoomLighting() {
-  const volumes = await Promise.all(['','empty-'].map(prefix => Promise.all([
-    lightVolume(prefix+'room-irradiance.bin',[50,28,179],4),
-    lightVolume(prefix+'daylight-access.bin',[26,15,91],1)
-  ])));
+  const loader = new THREE.TextureLoader();
+  const [volumes, floor, receivers, propShadows, closeShadows, wallVisibility] = await Promise.all([
+    Promise.all(['','empty-'].map(prefix => Promise.all([
+      lightVolume(prefix+'room-irradiance.bin',[50,28,179],4),
+      lightVolume(prefix+'daylight-access.bin',[26,15,91],1)
+    ]))),
+    ...['furniture-floor','interior-receivers','furnishing-shadows','lounge-panel-visibility','balcony-wall-visibility']
+      .map(name => loader.loadAsync(new URL('./assets/'+name+'.png', import.meta.url).href))
+  ]);
   const roomProbes = {value:volumes[0][0]};
   const daylightAccess = {value:volumes[0][1]};
   const furniturePresent = {value:1};
-  const floor = await new THREE.TextureLoader().loadAsync(new URL('./assets/furniture-floor.png', import.meta.url).href);
   floor.flipY = false;
-  const receivers = await new THREE.TextureLoader().loadAsync(new URL('./assets/interior-receivers.png',import.meta.url).href);
   receivers.flipY = false;
   receivers.generateMipmaps = false;
   receivers.minFilter = receivers.magFilter = THREE.LinearFilter;
-  const propShadows = await new THREE.TextureLoader().loadAsync(new URL('./assets/furnishing-shadows.png',import.meta.url).href);
   propShadows.flipY = false;
   propShadows.anisotropy = 4;
-  const closeShadows = await new THREE.TextureLoader().loadAsync(new URL('./assets/lounge-panel-visibility.png',import.meta.url).href);
   closeShadows.flipY = false;
   closeShadows.anisotropy = 4;
   const kitchenOpening = {value:0};
-  const wallVisibility = await new THREE.TextureLoader().loadAsync(new URL('./assets/balcony-wall-visibility.png', import.meta.url).href);
   wallVisibility.flipY = false;
   wallVisibility.anisotropy = 4;
   const walkWeight = {value:0};

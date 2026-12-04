@@ -141,6 +141,7 @@ export function createEntry(onReveal) {
   const events=new AbortController();
   const options={signal:events.signal};
   let state='loading', lastPointer=null;
+  let stallTimer;
   function updatePrompt() {
     if (!lastPointer) return;
     const pad=3, half=prompt.offsetWidth/2+pad, height=prompt.offsetHeight/2+pad;
@@ -164,7 +165,7 @@ export function createEntry(onReveal) {
   window.addEventListener('blur',resetPointer,options);
   window.addEventListener('resize',updatePrompt,options);
   function enter() {
-    if (state==='error') { location.reload(); return; }
+    if (state==='error' || state==='stalled') { location.reload(); return; }
     if (state!=='ready') return;
     state='entering';
     gate.setAttribute('aria-disabled','true');
@@ -185,14 +186,23 @@ export function createEntry(onReveal) {
   },options);
   function setState(next,text,label) {
     if (state==='entering' || !gate.isConnected) return;
+    clearTimeout(stallTimer);
     state=next;
     prompt.textContent=text;
     gate.setAttribute('aria-label',label);
-    gate.setAttribute('aria-disabled','false');
+    gate.setAttribute('aria-disabled',String(next==='loading'));
     updatePrompt();
   }
+  function loading(text) {
+    if (state!=='loading' && state!=='stalled') return;
+    if (state==='loading' && prompt.textContent===text && stallTimer) return;
+    setState('loading',text,'Loading apartment 30810');
+    stallTimer=setTimeout(()=>setState('stalled','Still loading · Retry','Still loading. Retry apartment 30810'),30000);
+  }
+  loading('Loading...');
   return {
+    loading,
     ready() { setState('ready','Enter','Enter apartment 30810'); },
-    failed() { setState('error','Retry','Loading failed. Retry apartment 30810'); }
+    failed(reason) { setState('error',reason || 'Loading failed · Retry','Loading failed. Retry apartment 30810'); }
   };
 }

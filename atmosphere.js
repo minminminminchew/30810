@@ -25,8 +25,9 @@ export const atmospheres = {
 // Sky photographs (CC0, Poly Haven): Kloofendal 48d Partly Cloudy, Belfast Sunset,
 // and Qwantani Night, all Pure Sky. The night map blends the upper star field
 // into a low horizon haze before export.
-export function createWalkSky(scene) {
+export function createWalkSky(scene, redraw) {
   const textures = new Map();
+  const pending = new Set();
   const loader = new THREE.TextureLoader();
   const fallback = new THREE.Color();
   let active = null, disposed = false;
@@ -65,10 +66,13 @@ export function createWalkSky(scene) {
     dome.visible = false;
     scene.background = name ? fallback.setHex(atmospheres[name].background) : null;
     if (!name) return;
-    show(name,textures.get(name));
+    if (textures.has(name)) show(name,textures.get(name));
+    else load(name);
   }
-  async function preload(renderer) {
-    await Promise.all(Object.keys(atmospheres).map(async name => {
+  async function load(name) {
+    if (disposed || pending.has(name) || textures.has(name)) return;
+    pending.add(name);
+    try {
       const url = new URL('./assets/sky-'+name+'.webp',import.meta.url);
       const texture = await loader.loadAsync(url.href);
       if (disposed) { texture.dispose(); return; }
@@ -76,9 +80,19 @@ export function createWalkSky(scene) {
       texture.wrapS = THREE.RepeatWrapping;
       texture.generateMipmaps = false;
       texture.minFilter = THREE.LinearFilter;
-      renderer.initTexture(texture);
       textures.set(name,texture);
-    }));
+      if (active === name) {
+        show(name,texture);
+        redraw();
+      }
+    } catch (error) {
+      console.warn('Could not load the ' + name + ' sky.', error);
+    } finally {
+      pending.delete(name);
+    }
+  }
+  function preload() {
+    for (const name of Object.keys(atmospheres)) load(name);
   }
   return { set, preload, dispose() {
     disposed = true;

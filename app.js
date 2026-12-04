@@ -67,8 +67,12 @@ function ready(mode) {
 
 function unavailable(error, mode) {
   if (mode && mode !== requested) return;
+  console.error('Apartment initialization failed:', error);
   setWalkMusic(false);
-  if (!entered) { entry.failed(); return; }
+  if (!entered) {
+    entry.failed(/creating WebGL context/i.test(error?.message) ? 'WebGL 2 unavailable · Retry' : undefined);
+    return;
+  }
   retryNeeded = true;
   showMode(visibleMode || 'global');
   tell(mode === 'walk' ? 'Walk mode couldn’t load. Select Walk to try again.' : 'The 3D view is unavailable. Select a view to try again.');
@@ -84,6 +88,7 @@ function initialize() {
         movePad: pad,
         onListenerPosition: setMusicListener,
         onReady: ready,
+        onLoading: entry.loading,
         onError: unavailable
       });
       viewer.setAtmosphere?.(timeOfDay);

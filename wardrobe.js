@@ -163,6 +163,9 @@ export function installWardrobe(source, root, bounds, furniture) {
   }
   let last = 0;
   return {
+    setReflectionsVisible(visible) {
+      for (const mirror of mirrors) mirror.visible = visible;
+    },
     beginFrame(moving) { captures.length = 0; walkMoving = moving; frameTime = performance.now(); },
     select(hit) {
       const pair = bathPairs.find(pair => pair.doors.includes(hit.parent));

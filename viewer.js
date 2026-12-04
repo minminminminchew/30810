@@ -259,8 +259,13 @@ function projectedBounds(model, right, up) {
   return { left, bottom, right: rightmost, top };
 }
 
-export function mountViewer(container, { fullUrl, movePad, onReady, onError, onListenerPosition }) {
+export function mountViewer(container, { fullUrl, movePad, onReady, onError, onListenerPosition, onLoading }) {
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+  const gl = renderer.getContext();
+  const driverInfo = gl.getExtension('WEBGL_debug_renderer_info');
+  const softwareRendering = /swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(
+    gl.getParameter(driverInfo?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)
+  );
   const canvas = renderer.domElement;
   canvas.className = 'apartment-viewer-canvas';
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab;';
@@ -294,7 +299,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
 
   const room = new RoomEnvironment();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(room,.06);
+  const environment = pmrem.fromScene(room,.039);
   scene.environment = environment.texture;
   room.dispose();
   pmrem.dispose();
@@ -302,7 +307,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   const sky = new THREE.HemisphereLight(0xfffbf3,0xb3aa96,.92);
   const sun = new THREE.DirectionalLight(0xfff6e4,1.9);
   sun.castShadow = true;
-  const shadowSize = Math.min(renderer.capabilities.maxTextureSize,2048);
+  const shadowSize = Math.min(renderer.capabilities.maxTextureSize,softwareRendering ? 1024 : 2048);
   sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.bias = -.00016;
   sun.shadow.normalBias = .012;
@@ -317,7 +322,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   const loader = new GLTFLoader();
   const {root:interiorCeiling, balcony, glazing, bedroomDay} = createInteriorCeiling(renderer.capabilities.maxTextures);
   const strips = createStripLights();
-  const walkSky = createWalkSky(scene);
+  const walkSky = createWalkSky(scene, render);
   const fixtures = [];
   let entryGlass, entryGlassEmission;
   let timeOfDay = 'day', furnished = true;
@@ -338,8 +343,8 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
     if (camera === inside && !renderer.shadowMap.needsUpdate) visibility?.cull(camera);
   };
   scene.onAfterRender = () => visibility?.restore();
-  let mode = null, requested = 'global', walkWarmup = null;
-  let walkPrepared = false, entered = false;
+  let mode = null, requested = 'global';
+  let entered = false;
   let disposed = false, adjusted = false;
   let requestId = 0, raf = 0, width = 0, height = 0;
   const walkResolution = createWalkResolution(setPixelBudget, render);
@@ -483,7 +488,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   function onVisibilityChange() { if (document.hidden) stopPan(); }
 
   function render() {
-    if (!mode || !model || !width || !height || disposed || (mode === 'walk' && walkWarmup)) return;
+    if (!mode || !model || !width || !height || disposed) return;
     const walking = mode === 'walk';
     if (entered && walking) onListenerPosition?.(inside.position);
     renderer.render(scene, walking ? inside : outside);
@@ -540,6 +545,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   }
   function setPixelBudget(budget) {
     if (!width || !height) return;
+    if (softwareRendering) budget = Math.min(budget, 480000);
     const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(budget / (width*height)));
     if (canvas.width !== Math.floor(width*ratio) || canvas.height !== Math.floor(height*ratio))
       renderer.setDrawingBufferSize(width,height,ratio);
@@ -576,7 +582,12 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
     if (model) return;
     if (!loading) {
       loading = Promise.all([
-        loader.loadAsync(fullUrl),
+        loader.loadAsync(fullUrl, event => {
+          onLoading?.('Loading model… ' + Math.floor(event.loaded / 1048576) + ' MB');
+        }).then(gltf => {
+          onLoading?.('Preparing apartment…');
+          return gltf;
+        }),
         loadRoomLighting(),
         loader.loadAsync(new URL('./assets/ceiling-lamps.glb', import.meta.url).href),
         ...['monstera-pigment.webp','monstera-veins.webp','snuttig-nap.webp','snuttig-nap-normal.webp'].map(name =>
@@ -701,7 +712,7 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
     }
   }
 
-  async function setMode(next, warmup = false) {
+  async function setMode(next) {
     if (disposed || (next !== 'global' && next !== 'walk')) return;
     const id = ++requestId;
     requested = next;
@@ -715,6 +726,8 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
         controls.enabled = false;
         mode = next;
         const walking = next === 'walk';
+        // At overview scale the base glass is enough on a software renderer.
+        if (softwareRendering) model.wardrobe.setReflectionsVisible(walking);
         lastDoorTime = performance.now();
         interiorCeiling.visible = walking;
         model.galleryApron.visible = walking;
@@ -730,22 +743,11 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
           if (!adjusted) frameGlobal(true);
         }
       }
-      if (mode === 'walk') {
-        // Link the indoor materials together so the first pan into a new room
-        // does not synchronously compile each newly visible surface.
-        if (!walkPrepared) {
-          if (!walkWarmup) walkWarmup = renderer.compileAsync(scene, inside)
-            .then(() => { walkPrepared = true; })
-            .finally(() => { walkWarmup = null; });
-          await walkWarmup;
-          if (disposed || id !== requestId) return;
-        }
-        if (entered) walker.activate();
-      }
+      if (mode === 'walk' && entered) walker.activate();
       render();
-      if (!warmup) onReady?.(mode);
+      if (gl.isContextLost()) throw new Error('The 3D graphics context is temporarily unavailable.');
+      onReady?.(mode);
     } catch (error) {
-      if (warmup) throw error;
       if (!disposed && id===requestId) onError?.(error,next);
     }
   }
@@ -776,10 +778,8 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   }
   function restoreContext() {
     if (disposed) return;
-    walkPrepared = false;
     renderer.shadowMap.needsUpdate=true;
-    if (entered) setMode(requested);
-    else location.reload();
+    setMode(requested);
   }
   controls.addEventListener('change',draw);
   controls.addEventListener('start',start);
@@ -796,13 +796,8 @@ export function mountViewer(container, { fullUrl, movePad, onReady, onError, onL
   resize();
 
   async function prepareEntry() {
-    await Promise.all([loadModel(), walkSky.preload(renderer)]);
-    if (disposed) return;
-    // Prime the actual walk lighting, reflections and first camera frame behind
-    // the opaque cover. Restore the overview before offering entry.
-    await setMode('walk', true);
-    await new Promise(resolve => requestAnimationFrame(resolve));
-    if (!disposed) await setMode('global');
+    walkSky.preload();
+    await setMode('global');
   }
   function enableInput() {
     entered = true;
