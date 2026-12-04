@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="1366" viewBox="158 85 402 1366" role="img" aria-label="一居室硬装平面图，含厨房、卫浴、衣柜及斜边阳台">
+<defs>
+  <pattern id="oak" patternUnits="userSpaceOnUse" width="51" height="120">
+    <rect width="51" height="120" fill="#f1e9da"/>
+    <path d="M0 0v120 M17 0v120 M34 0v120 M0 30h17 M17 90h17 M34 60h17" fill="none" stroke="#d7cebd" stroke-width=".5"/>
+  </pattern>
+  <pattern id="bath" patternUnits="userSpaceOnUse" width="20" height="20">
+    <rect width="20" height="20" fill="#dce6dc"/><path d="M0 20V0h20" fill="none" stroke="#bdcbbe" stroke-width=".75"/>
+  </pattern>
+  <pattern id="stone" patternUnits="userSpaceOnUse" width="39" height="39">
+    <rect width="39" height="39" fill="#e6e7dc"/><path d="M0 39V0h39" fill="none" stroke="#ccd2c5" stroke-width=".7"/>
+  </pattern>
+  <pattern id="public" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(-39)">
+    <rect width="9" height="9" fill="#ebe9e1"/><path d="M0 0v9" fill="none" stroke="#d3d4c7" stroke-width=".7"/>
+  </pattern>
+  <style>text{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;text-anchor:middle;dominant-baseline:central}.room{font-size:18px;font-weight:600;letter-spacing:1.6px;fill:#31483d}.minor{font-size:11.8px;font-weight:500;letter-spacing:.65px;fill:#556757}</style>
+</defs>
+<polygon points="174,406 495,406 495,1138 414.381,1138 414.381,1206.946 239,1338 174,1250" fill="#b1aeaa" stroke="none" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="174,332 495,102 495,406 174,406" fill="url(#stone)" stroke="none" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="414.381,1138 495,1138 495,1190 268,1370 239,1338 414.381,1206.946" fill="#ebe6d7" stroke="none" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="414.381,768 495,768 495,1138 414.381,1138 414.381,1206.946 239,1338 174,1250 174,965 330,965 330,1030 414.381,1030" fill="#b1aeaa" stroke="none" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="268,1370 495,1190 541,1249 306,1433" fill="url(#public)" stroke="#94a093" stroke-width="1" stroke-linejoin="round"/>
+<rect x="174" y="847" width="240.381" height="118" rx="0" fill="url(#bath)" stroke="none" stroke-width="1.0"/>
+<rect x="174" y="602" width="321" height="166" rx="0" fill="#b5ac9f" stroke="none" stroke-width="1.0"/>
+<polyline points="174,602 174,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="214,602 214,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="254,602 254,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="294,602 294,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="334,602 334,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="374,602 374,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414,602 414,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="454,602 454,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="494,602 494,768" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,608 495,608" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,648 495,648" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,688 495,688" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,728 495,728" fill="none" stroke="#998f82" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="179" y="602" width="49" height="161" rx="1" fill="#e5ddcc" stroke="#647467" stroke-width="1.2"/>
+<rect x="181" y="604" width="44" height="157" rx="1" fill="#f4efe4" stroke="#b7b9aa" stroke-width="0.5"/>
+<rect x="189" y="623" width="29" height="31" rx="2.6" fill="#d5dcd5" stroke="#758178" stroke-width="1"/>
+<rect x="192" y="626" width="23" height="25" rx="2" fill="#e1e7df" stroke="#758178" stroke-width="0.6"/>
+<circle cx="203" cy="640" r="1.6" fill="#adb9ad" stroke="#758178" stroke-width="0.55"/>
+<path d="M185 637h9q2 0 2 2v2" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="186" y="697" width="35" height="37" rx="1.6" fill="#7d8880" stroke="#647467" stroke-width="0.9"/>
+<circle cx="195" cy="708" r="6.2" fill="none" stroke="#d9ded4" stroke-width="0.8"/>
+<circle cx="212" cy="707" r="5.3" fill="none" stroke="#d9ded4" stroke-width="0.8"/>
+<circle cx="195" cy="724" r="5.1" fill="none" stroke="#d9ded4" stroke-width="0.8"/>
+<circle cx="211" cy="723" r="6.4" fill="none" stroke="#d9ded4" stroke-width="0.8"/>
+<rect x="174" y="768" width="240.381" height="55" rx="0" fill="#e2dfd0" stroke="#647467" stroke-width="1.5"/>
+<rect x="180" y="823" width="213.4" height="25" rx="0" fill="#d5e2de" stroke="#647467" stroke-width="1"/>
+<rect x="248" y="825" width="145.4" height="22" rx="0" fill="#c5d5d4" stroke="#647467" stroke-width="0.8"/>
+<polyline points="284.35,825 284.35,847" fill="none" stroke="#647467" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="320.7,825 320.7,847" fill="none" stroke="#647467" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="357.05,825 357.05,847" fill="none" stroke="#647467" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="225.5,839 393.4,839" fill="none" stroke="#72918b" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="180" y="764" width="230" height="58" rx="0" fill="#a69b90" stroke="#647467" stroke-width="1.0"/>
+<rect x="347" y="763" width="55" height="43" rx="0" fill="#ebeae5" stroke="#647467" stroke-width="1"/>
+<rect x="288" y="764" width="51" height="39" rx="0" fill="#ada8a1" stroke="#647467" stroke-width="1"/>
+<rect x="235" y="765" width="51" height="52" rx="0" fill="#eeeae1" stroke="#647467" stroke-width="1"/>
+<polyline points="235,764 237,714" fill="none" stroke="#647467" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="374" y="785" class="minor" transform="rotate(0 374 785)">冰箱</text>
+<text x="313" y="785" class="minor" transform="rotate(0 313 785)">烤箱</text>
+<text x="260" y="785" class="minor" transform="rotate(0 260 785)">高柜</text>
+<rect x="174" y="965" width="156" height="66" rx="0" fill="#b1aeaa" stroke="#647467" stroke-width="1.1"/>
+<rect x="330" y="965" width="84.381" height="66" rx="0" fill="#e9e4d9" stroke="#647467" stroke-width="1.1"/>
+<rect x="179" y="853" width="65" height="105" rx="2.1" fill="#e4eae0" stroke="#899c8e" stroke-width="1"/>
+<polyline points="181,855 206.5,884" fill="none" stroke="#c0cdc0" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="242,855 206.5,884" fill="none" stroke="#c0cdc0" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="242,955 206.5,884" fill="none" stroke="#c0cdc0" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="181,955 206.5,884" fill="none" stroke="#c0cdc0" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202" y="880" width="9" height="8" rx="1" fill="#d4ded4" stroke="#8d9e8d" stroke-width="0.65"/>
+<polyline points="204,882 204,886" fill="none" stroke="#92a38e" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="206,882 206,886" fill="none" stroke="#92a38e" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="208,882 208,886" fill="none" stroke="#92a38e" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="180,865 186,865 191,869" fill="none" stroke="#758178" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="189,872 195,866" fill="none" stroke="#758178" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="278" y="851" width="27" height="10" rx="2.1" fill="#fbfbf5" stroke="#758178" stroke-width="1"/>
+<path d="M279 861 Q291 858 304 861 L304 874 Q303 888 292 889 Q280 889 279 875Z" fill="#fbfbf5" stroke="#758178" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282 865 Q291 862 301 865 L301 874 Q300 884 292 885 Q284 885 282 875Z" fill="none" stroke="#a5b0a5" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="333.6" y="853" width="59" height="29" rx="1.2" fill="#d6c5ab" stroke="#647467" stroke-width="1"/>
+<rect x="334.6" y="853" width="57" height="27" rx="1.2" fill="#f4efe5" stroke="#758178" stroke-width="0.8"/>
+<rect x="345.6" y="859" width="33" height="16" rx="4.2" fill="#fbfbf5" stroke="#94a294" stroke-width="0.9"/>
+<circle cx="361.6" cy="865" r="1" fill="#9ca89a" stroke="none" stroke-width="1"/>
+<polyline points="361.6,855 361.6,861" fill="none" stroke="#758178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,406 174,1250 239,1338" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="495,406 495,1190" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,406 210,406" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="465,406 495,406" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<polygon points="210,403.8 465,403.8 465,408.2 210,408.2" fill="#dce9e4" stroke="#647467" stroke-width="0.95" stroke-linejoin="round"/>
+<polyline points="210,407.1 295,407.1" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="210,402.9 210,409.1" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295,404.9 380,404.9" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295,402.9 295,409.1" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="380,407.1 465,407.1" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="380,402.9 380,409.1" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="465,403 465,409" fill="none" stroke="#33473f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,406 174,332 495,102 495,406" fill="none" stroke="#566e5f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="178,402 178,334 491,111 491,402" fill="none" stroke="#93a496" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="238.2,286 240.5,289.3" fill="none" stroke="#718b78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="302.4,240 304.7,243.3" fill="none" stroke="#718b78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="366.6,194 368.9,197.3" fill="none" stroke="#718b78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="430.8,148 433.1,151.3" fill="none" stroke="#718b78" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="393.4" y="823" width="21" height="50" rx="0" fill="#dccfbf" stroke="#647467" stroke-width="1"/>
+<polyline points="174,847 393.4,847" fill="none" stroke="#33473f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="320" y="834" class="minor" transform="rotate(0 320 834)">卫浴镜柜</text>
+<text x="403.5" y="847" class="minor" transform="rotate(-90 403.5 847)">鞋柜</text>
+<polyline points="414.381,768 414.381,823" fill="none" stroke="#33473f" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414.381,873 414.381,883" fill="none" stroke="#33473f" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M414.381,847 A23,23 0 0 0 437.032,827.994" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="414.381,824 437.032,827.994" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M414.381,849 A23,23 0 0 1 437.032,868.006" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="414.381,872 437.032,868.006" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414.381,883 414.381,948" fill="none" stroke="#93a498" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="411.881,883 411.881,918.1" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="415.181,915.5 415.181,948" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414.381,948 414.381,1032" fill="none" stroke="#33473f" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="248,847 248,902" fill="none" stroke="#33473f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="248,956 248,965" fill="none" stroke="#33473f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M248,902 A54,54 0 0 0 194,956" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="248,956 194,956" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,965 342,965" fill="none" stroke="#33473f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="342,965 407,965" fill="none" stroke="#93a498" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="342,967.5 377.1,967.5" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="374.5,964.2 407,964.2" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="407,965 414.381,965" fill="none" stroke="#33473f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="330,965 330,1030" fill="none" stroke="#33473f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="174,1030 183,1030" fill="none" stroke="#33473f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="320,1030 414.381,1030" fill="none" stroke="#33473f" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="183,1030 320,1030" fill="none" stroke="#93a498" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="183,1032.5 256.98,1032.5" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="251.5,1029.2 320,1029.2" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414.381,1093 414.381,1206.946" fill="none" stroke="#33473f" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M414.381,1093 A60,60 0 0 1 354.381,1033" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="414.381,1033 354.381,1033" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="414.381,1138 425.4461,1138" fill="none" stroke="#33473f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="482.4461,1138 495,1138" fill="none" stroke="#33473f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M425.4461,1138 A57,57 0 0 1 482.4461,1081" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="482.4461,1138 482.4461,1081" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="239,1338 261,1321.56" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="261,1321.56 403,1215.451" fill="none" stroke="#93a498" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="262.496,1323.563 339.176,1266.264" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="331.521,1267.865 402.521,1214.81" fill="none" stroke="#647467" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="403,1215.451 414.381,1206.946" fill="none" stroke="#33473f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="324" y="1254" class="minor" transform="rotate(-36.8 324 1254)">双扇落地推拉门</text>
+<polyline points="239,1338 268,1370" fill="none" stroke="#647467" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+<polygon points="269.233,1366.226 448.033,1224.476 450.767,1227.924 271.967,1369.674" fill="#dce9e4" stroke="#647467" stroke-width="0.95" stroke-linejoin="round"/>
+<polyline points="271.283,1368.812 330.883,1321.562" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="268.674,1365.521 272.526,1370.379" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="329.517,1319.838 389.117,1272.588" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="328.274,1318.271 332.126,1323.129" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="390.483,1274.312 450.083,1227.062" fill="none" stroke="#6c9080" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="387.874,1271.021 391.726,1275.879" fill="none" stroke="#33473f" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="447.536,1223.849 451.264,1228.551" fill="none" stroke="#33473f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="450.7,1225.1 452.1,1224" fill="none" stroke="#647467" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="495,1190 488.3,1195.3" fill="none" stroke="#647467" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M452.172,1223.935 A46.1,46.1 0 0 1 485.727,1149.272" fill="none" stroke="#8f9989" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="488.3,1195.3 485.727,1149.272" fill="none" stroke="#647467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="370" y="314" class="room" transform="rotate(0 370 314)">阳台</text>
+<text x="332" y="520" class="room" transform="rotate(0 332 520)">客厅</text>
+<text x="334" y="679" class="room" transform="rotate(0 334 679)">餐区</text>
+<text x="257" y="731" class="minor" transform="rotate(0 257 731)">厨房</text>
+<text x="334" y="927" class="minor" transform="rotate(0 334 927)">卫浴</text>
+<text x="246" y="993" class="minor" transform="rotate(0 246 993)">镜门衣柜</text>
+<text x="371.691" y="993" class="minor" transform="rotate(0 371.691 993)">设备区</text>
+<text x="455.691" y="929" class="minor" transform="rotate(0 455.691 929)">过</text>
+<text x="455.691" y="945" class="minor" transform="rotate(0 455.691 945)">道</text>
+<text x="304" y="1152" class="room" transform="rotate(0 304 1152)">卧室</text>
+<text x="404" y="1312" class="minor" transform="rotate(-38.2 404 1312)">室外公共走廊</text>
+</svg>

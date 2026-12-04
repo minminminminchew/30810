@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d3d2ce">
+  <meta name="description" content="Explore apartment 30810 from above or walk through it in first person.">
+  <title>30810</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'/%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="modulepreload" href="./viewer.js">
+</head>
+<body>
+  <audio id="soundtrack" src="./assets/try-receiver-0.9x.mp3" preload="auto" loop></audio>
+  <button id="entry" type="button" aria-disabled="true" aria-label="Loading apartment 30810">
+    <canvas aria-hidden="true"></canvas>
+    <span id="entry-prompt" aria-live="polite">Loading...</span>
+  </button>
+  <div id="apartment" inert>
+    <main id="scene" aria-label="3D apartment model">
+      <div id="viewer"></div>
+    </main>
+    <div class="walk-pad" id="move-pad" aria-hidden="true" hidden><i class="nub"></i></div>
+    <div id="atmosphere" class="switcher atmosphere" role="group" aria-label="Time of day" hidden>
+      <button type="button" data-atmosphere="day" aria-pressed="true">Day</button>
+      <button type="button" data-atmosphere="sunset" aria-pressed="false">Sunset</button>
+      <button type="button" data-atmosphere="night" aria-pressed="false">Night</button>
+    </div>
+    <div class="controls">
+      <p id="message" role="status" aria-live="polite" hidden></p>
+      <div class="switcher furniture-switch">
+        <button type="button" id="furniture" aria-keyshortcuts="F" title="Toggle furniture (F)" disabled>Hide furniture</button>
+      </div>
+      <div class="switcher view-switch" role="group" aria-label="View mode">
+        <button type="button" data-mode="global" aria-pressed="true">Overview</button>
+        <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
